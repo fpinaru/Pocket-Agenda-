@@ -1,7 +1,10 @@
 import json
 from unittest.mock import MagicMock, patch
+
 from fastapi.testclient import TestClient
+
 import backend
+
 client = TestClient(backend.app)
 #ollama 
 def test_home_reports_backend_running():

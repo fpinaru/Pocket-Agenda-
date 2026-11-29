@@ -1,6 +1,6 @@
 import os
-import requests
 
+import requests
 from dotenv import load_dotenv
 from telegram import Update
 from telegram.ext import (

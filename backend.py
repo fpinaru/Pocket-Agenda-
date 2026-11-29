@@ -1,15 +1,16 @@
-import os.path
-import requests
-import random
 import json
+import os.path
+import random
 from datetime import datetime, timedelta
-from pydantic import BaseModel
+
+import requests
 from fastapi import FastAPI
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
+from pydantic import BaseModel
 
 SCOPES = ["https://www.googleapis.com/auth/calendar.events"]
 OLLAMA_URL = "http://localhost:11434/api/generate"
