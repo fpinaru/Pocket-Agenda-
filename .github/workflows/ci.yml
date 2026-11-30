@@ -56,3 +56,5 @@ jobs:
           IMAGE=ghcr.io/${{ github.repository_owner }}/pocket-agenda
           docker build -t $IMAGE:latest -t $IMAGE:${{ github.sha }} .
           docker push --all-tags $IMAGE
+      - name: Trigger Render deploy
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
