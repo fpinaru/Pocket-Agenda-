@@ -356,7 +356,7 @@ def remove_event(req: RemoveEventRequest):
         return {
             "error": f"Event not found or could not be deleted: {error}"
         }
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
     return {
         "status": "ok",

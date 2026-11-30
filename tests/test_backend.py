@@ -73,3 +73,6 @@ def test_health_reports_ok():
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
     assert "version" in response.json()
+def test_health_supports_head():
+    response = client.head("/health")
+    assert response.status_code == 200
