@@ -68,3 +68,8 @@ def test_smart_event_refuses_conflicting_event(mock_calendar, mock_post):     # 
     # ASSERT                                                           ⬅️ YENİ
     assert response.json()["error"] == "Conflict found. Event was not created."
     service.events.return_value.insert.assert_not_called()
+def test_health_reports_ok():
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+    assert "version" in response.json()

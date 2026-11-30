@@ -356,3 +356,9 @@ def remove_event(req: RemoveEventRequest):
         return {
             "error": f"Event not found or could not be deleted: {error}"
         }
+@app.get("/health")
+def health():
+    return {
+        "status": "ok",
+        "version": os.getenv("GIT_SHA", "unknown"),
+    }
