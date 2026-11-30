@@ -7,5 +7,7 @@ __pycache__/
 yearly_calendar_plan.txt
 .gitigno
 .env
-test-env/.pytest_cache/
+test-env/
+.pytest_cache/
 .ruff_cache/
+
